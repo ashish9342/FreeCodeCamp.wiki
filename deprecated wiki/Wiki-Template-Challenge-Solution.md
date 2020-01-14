@@ -4,35 +4,40 @@
 
 ##  
 
-# Algorithm [add name here]
+# Algorithm Find the Symmetric Difference
 
 :triangular_flag_on_post: Remember to use [**`Read-Search-Ask`**](FreeCodeCamp-Get-Help) if you get stuck. Try to pair program :busts_in_silhouette: and write your own code :pencil:
 
 ### :checkered_flag: Problem Explanation:
 
-Explain what is asked, in an easy to understand and detailed way.
+Symmetric difference is the difference between two sets i.e., the collection of elements which are members of either set but not both.
+
+In the symmetric difference algorithm, you would work through the arrays of numbers in this manner: sym(A, B, C) translates to sym(sym(A, B), C) i.e., the symmetric difference of set A and set B is found first and then, the symmetric difference of the resultant set and set C is found.
+
+Example: sym([1, 2, 5], [2, 3, 5], [3, 4, 5]) equals [1, 4, 5].
+
+For more explanation please view the original post at https://www.freecodecamp.org/learn/coding-interview-prep/algorithms/find-the-symmetric-difference
 
 #### Relevant Links
 
-- [Link Title 1](http://example.com)
-- [Link Title 2](http://example.com)
-- [Link Title 3](http://example.com)
+- [JS Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [JS Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
 
 ## :speech_balloon: Hint: 1
 
-Add hint 1 here.
+Think of apply the function to all arguments, so you `Array.prototype.reduce` can be a great help!
 
 > _try to solve the problem now_
 
 ## :speech_balloon: Hint: 2
 
-Add hint 2 here.
+Your function must not consider a number that belongs to more than more arrays. So you should think about uniqueness. You can use `Array.prototype.filter` to achieve this 
 
 > _try to solve the problem now_
 
 ## :speech_balloon: Hint: 3
 
-Add hint 3 here.
+Finally, the resulting array must contain only unique values (no duplicates). So you can use `Set Data Structure` to guarantee uniqueness.
 
 > _try to solve the problem now_
 
@@ -42,66 +47,32 @@ Add hint 3 here.
 
 **Solution ahead!**
 
-## :beginner: Basic Code Solution:
+## :advanced: Advanced Code Solution:
 
 ```javascript
-// write solution code here
+const sym = (...args) => {
+  // Merge all the different arrays and remove duplicate elements it means elements that are present both on two related arrays
+  let tab = args.reduce((a, b) => [
+    ...a.filter(i => !b.includes(i)),
+    ...b.filter(j => !a.includes(j))
+  ], []);
+  // Then remove the rest of duplicated values and sort the obtained array
+  return Array.from(new Set(tab)).sort((a, b) => a - b);
+}
 ```
 
-:rocket: [Run Code](https://repl.it/URL-HERE)
+:rocket: [Run Code](https://repl.it/@PatrissolJuns/symmetricdifference)
 
 ### Code Explanation:
 
-Explain solution here and add any relevant links
+First, I use `reduce` to loop over all the arrays and also to end up with one value.
+Then for each loop, I tried to get the difference between the previousArray and the currentArray by using `filter` which will remove all elements that belongs to both of them.
 
-#### Relevant Links
-
-- [Link Title 1](http://example.com)
-- [Link Title 2](http://example.com)
-- [Link Title 3](http://example.com)
-
-## :sunflower: Intermediate Code Solution:
-
-```javascript
-// write solution code here
-```
-
-:rocket: [Run Code](https://repl.it/URL-HERE)
-
-### Code Explanation:
-
-Explain solution here and add any relevant links
-
-#### Relevant Links
-
-- [Link Title 1](http://example.com)
-- [Link Title 2](http://example.com)
-- [Link Title 3](http://example.com)
-
-## :rotating_light: Advanced Code Solution:
-
-```javascript
-// write solution code here
-```
-
-:rocket: [Run Code](https://repl.it/URL-HERE)
-
-
-### Code Explanation:
-
-Explain solution here and add any relevant links
-
-#### Relevant Links
-
-- [Link Title 1](http://example.com)
-- [Link Title 2](http://example.com)
-- [Link Title 3](http://example.com)
+Finally, As I said on hint, I use Set to remove to duplicated values since its guarantee with Set and then I transform back to Array using `Array.form` so that I can easily sort the obtained array to finally end up with the answer
 
 ### :trophy: Credits:
 
 If you found this page useful, you may say thanks to the contributors by copying and pasting the following line in the main chat:
-
-**`Thanks @username for your help with Challenge: name of the challenge`**
 
 ## :clipboard: NOTES FOR CONTRIBUTIONS:
 
